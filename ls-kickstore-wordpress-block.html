@@ -1,0 +1,3182 @@
+<!-- =========================================================================
+  LS KickStore & Care — WordPress Custom HTML Block (Gutenberg / Elementor)
+  Versi: 1.0.0 | Vanilla JS | Scoped CSS (.ls-kick-*) | Mobile-First
+  Catatan: Tempel seluruh kode ini ke blok "Custom HTML" (Gutenberg)
+           atau widget "HTML" (Elementor). Tidak memerlukan library eksternal.
+========================================================================= -->
+<div id="ls-kick-app" class="ls-kick-root">
+
+  <style>
+    /* 1. Fonts (optional Google Fonts with instant system fallback) */
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    /* 2. Scoped Design Tokens & Theme Isolation */
+    .ls-kick-root {
+      --ls-navy-950: #060b16;
+      --ls-navy-900: #0b1222;
+      --ls-navy-850: #0f1a30;
+      --ls-navy-800: #14223d;
+      --ls-navy-700: #1e3154;
+      --ls-line: rgba(148, 163, 184, 0.16);
+      --ls-line-strong: rgba(56, 189, 248, 0.35);
+
+      --ls-blue-500: #0ea5e9;
+      --ls-blue-400: #38bdf8;
+      --ls-blue-600: #0284c7;
+      --ls-blue-glow: rgba(14, 165, 233, 0.25);
+
+      --ls-orange-500: #f97316;
+      --ls-orange-400: #fb923c;
+      --ls-orange-600: #ea580c;
+      --ls-orange-glow: rgba(249, 115, 22, 0.30);
+
+      --ls-green-500: #22c55e;
+      --ls-green-400: #4ade80;
+      --ls-red-400: #f87171;
+      --ls-amber-400: #fbbf24;
+
+      --ls-text: #f8fafc;
+      --ls-text-muted: #94a3b8;
+      --ls-text-soft: #cbd5e1;
+
+      --ls-radius-sm: 10px;
+      --ls-radius-md: 14px;
+      --ls-radius-lg: 20px;
+      --ls-radius-full: 999px;
+
+      --ls-font-display: 'Barlow Condensed', 'Arial Narrow', 'Impact', system-ui, sans-serif;
+      --ls-font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+      position: relative;
+      width: 100%;
+      background-color: var(--ls-navy-950);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.10), transparent 32%);
+      color: var(--ls-text);
+      font-family: var(--ls-font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-align: left;
+      scroll-behavior: smooth;
+    }
+
+    .ls-kick-root *,
+    .ls-kick-root *::before,
+    .ls-kick-root *::after {
+      box-sizing: border-box;
+    }
+
+    .ls-kick-root h1,
+    .ls-kick-root h2,
+    .ls-kick-root h3,
+    .ls-kick-root h4,
+    .ls-kick-root p,
+    .ls-kick-root ul,
+    .ls-kick-root ol,
+    .ls-kick-root li,
+    .ls-kick-root figure,
+    .ls-kick-root blockquote {
+      margin: 0;
+      padding: 0;
+      color: inherit;
+    }
+
+    .ls-kick-root ul,
+    .ls-kick-root ol {
+      list-style: none;
+    }
+
+    .ls-kick-root a {
+      color: inherit;
+      text-decoration: none;
+      box-shadow: none;
+    }
+
+    .ls-kick-root button,
+    .ls-kick-root input,
+    .ls-kick-root select,
+    .ls-kick-root textarea {
+      font-family: var(--ls-font-body);
+      font-size: inherit;
+      line-height: inherit;
+      margin: 0;
+    }
+
+    .ls-kick-root button {
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      color: inherit;
+    }
+
+    .ls-kick-root img,
+    .ls-kick-root svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .ls-kick-root :focus-visible {
+      outline: 2px solid var(--ls-blue-400);
+      outline-offset: 2px;
+    }
+
+    /* 3. Layout Helpers */
+    .ls-kick-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .ls-kick-section {
+      padding: 68px 0;
+      position: relative;
+      scroll-margin-top: 84px;
+    }
+
+    .ls-kick-section-alt {
+      background: linear-gradient(180deg, rgba(11, 18, 34, 0.92), rgba(15, 26, 48, 0.85));
+      border-top: 1px solid var(--ls-line);
+      border-bottom: 1px solid var(--ls-line);
+    }
+
+    .ls-kick-section-head {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .ls-kick-section-head.is-center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .ls-kick-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ls-blue-400);
+      margin-bottom: 10px;
+    }
+
+    .ls-kick-eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 2px;
+      background: var(--ls-orange-500);
+      display: inline-block;
+      border-radius: 2px;
+    }
+
+    .ls-kick-root .ls-kick-title {
+      font-family: var(--ls-font-display);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1.04;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .ls-kick-root .ls-kick-subtitle {
+      font-size: 15px;
+      color: var(--ls-text-muted);
+      line-height: 1.65;
+    }
+
+    .ls-kick-accent-blue { color: var(--ls-blue-400); }
+    .ls-kick-accent-orange { color: var(--ls-orange-400); }
+
+    /* 4. Buttons & Badges */
+    .ls-kick-root .ls-kick-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: var(--ls-radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .ls-kick-root .ls-kick-btn:hover { transform: translateY(-2px); }
+    .ls-kick-root .ls-kick-btn:active { transform: translateY(0); }
+
+    .ls-kick-root .ls-kick-btn-primary {
+      background: linear-gradient(135deg, var(--ls-orange-500), var(--ls-orange-600));
+      color: #ffffff;
+      box-shadow: 0 8px 22px var(--ls-orange-glow);
+    }
+
+    .ls-kick-root .ls-kick-btn-primary:hover {
+      background: linear-gradient(135deg, var(--ls-orange-400), var(--ls-orange-500));
+      color: #ffffff;
+    }
+
+    .ls-kick-root .ls-kick-btn-electric {
+      background: linear-gradient(135deg, var(--ls-blue-500), var(--ls-blue-600));
+      color: #ffffff;
+      box-shadow: 0 8px 20px var(--ls-blue-glow);
+    }
+
+    .ls-kick-root .ls-kick-btn-electric:hover {
+      background: linear-gradient(135deg, var(--ls-blue-400), var(--ls-blue-500));
+      color: #ffffff;
+    }
+
+    .ls-kick-root .ls-kick-btn-outline {
+      background: rgba(20, 34, 61, 0.7);
+      border: 1px solid var(--ls-line-strong);
+      color: #e0f2fe;
+    }
+
+    .ls-kick-root .ls-kick-btn-outline:hover {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: var(--ls-blue-400);
+      color: #ffffff;
+    }
+
+    .ls-kick-root .ls-kick-btn-wa {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.24);
+    }
+
+    .ls-kick-root .ls-kick-btn-wa:hover {
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      color: #052e16;
+    }
+
+    .ls-kick-root .ls-kick-btn-sm {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .ls-kick-root .ls-kick-btn-block {
+      width: 100%;
+    }
+
+    .ls-kick-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--ls-radius-full);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .ls-kick-badge-orange {
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+    }
+
+    .ls-kick-badge-solid-orange {
+      background: linear-gradient(135deg, var(--ls-orange-500), var(--ls-orange-600));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+    }
+
+    .ls-kick-badge-blue {
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    .ls-kick-badge-live {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+    }
+
+    .ls-kick-dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ls-green-400);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: ls-kick-pulse 1.8s infinite;
+    }
+
+    @keyframes ls-kick-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    /* 5. Header / Navbar */
+    .ls-kick-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(6, 11, 22, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ls-line);
+    }
+
+    .ls-kick-nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .ls-kick-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .ls-kick-logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--ls-blue-500), var(--ls-navy-800));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ls-font-display);
+      font-size: 20px;
+      font-weight: 800;
+      font-style: italic;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.25);
+    }
+
+    .ls-kick-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.08;
+    }
+
+    .ls-kick-brand-name {
+      font-family: var(--ls-font-display);
+      font-size: 21px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .ls-kick-brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ls-blue-400);
+      letter-spacing: 0.04em;
+    }
+
+    .ls-kick-nav {
+      display: none;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .ls-kick-root .ls-kick-nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ls-text-soft);
+      transition: color 0.16s ease;
+    }
+
+    .ls-kick-root .ls-kick-nav a:hover {
+      color: var(--ls-blue-400);
+    }
+
+    .ls-kick-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ls-kick-header-cta {
+      display: none;
+    }
+
+    .ls-kick-root .ls-kick-burger {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--ls-navy-850);
+      border: 1px solid var(--ls-line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8fafc;
+    }
+
+    .ls-kick-mobile-menu {
+      display: none;
+      background: var(--ls-navy-900);
+      border-top: 1px solid var(--ls-line);
+      padding: 16px 20px 20px;
+    }
+
+    .ls-kick-mobile-menu.is-open {
+      display: block;
+    }
+
+    .ls-kick-mobile-links {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .ls-kick-root .ls-kick-mobile-links a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ls-text-soft);
+      background: rgba(20, 34, 61, 0.4);
+    }
+
+    .ls-kick-root .ls-kick-mobile-links a:hover {
+      background: rgba(14, 165, 233, 0.15);
+      color: #ffffff;
+    }
+
+    /* 6. Hero Section */
+    .ls-kick-hero {
+      padding: 48px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ls-kick-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 60% 40%, black, transparent 74%);
+      -webkit-mask-image: radial-gradient(circle at 60% 40%, black, transparent 74%);
+      pointer-events: none;
+    }
+
+    .ls-kick-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .ls-kick-hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .ls-kick-root .ls-kick-hero-title {
+      font-family: var(--ls-font-display);
+      font-size: clamp(40px, 8vw, 66px);
+      font-weight: 800;
+      font-style: italic;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .ls-kick-root .ls-kick-hero-desc {
+      font-size: 16px;
+      color: var(--ls-text-soft);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .ls-kick-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .ls-kick-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 520px;
+    }
+
+    .ls-kick-stat {
+      background: rgba(15, 26, 48, 0.72);
+      border: 1px solid var(--ls-line);
+      border-radius: var(--ls-radius-sm);
+      padding: 12px;
+    }
+
+    .ls-kick-stat strong {
+      display: block;
+      font-family: var(--ls-font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.05;
+    }
+
+    .ls-kick-stat span {
+      font-size: 11px;
+      color: var(--ls-text-muted);
+      font-weight: 600;
+    }
+
+    /* Hero Visual Showcase */
+    .ls-kick-hero-visual {
+      background: linear-gradient(155deg, rgba(20, 34, 61, 0.95), rgba(9, 16, 32, 0.98));
+      border: 1px solid var(--ls-line-strong);
+      border-radius: var(--ls-radius-lg);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .ls-kick-hero-visual::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.3), transparent 70%);
+      pointer-events: none;
+    }
+
+    .ls-kick-visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ls-kick-visual-stage {
+      background: radial-gradient(circle at 50% 62%, rgba(14, 165, 233, 0.24), rgba(6, 11, 22, 0.6) 68%);
+      border: 1px solid var(--ls-line);
+      border-radius: var(--ls-radius-md);
+      padding: 20px 14px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .ls-kick-visual-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ls-kick-root .ls-kick-visual-caption h3 {
+      font-family: var(--ls-font-display);
+      font-size: 26px;
+      font-weight: 800;
+      font-style: italic;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .ls-kick-visual-price {
+      text-align: right;
+    }
+
+    .ls-kick-visual-price small {
+      display: block;
+      font-size: 11px;
+      color: var(--ls-text-muted);
+    }
+
+    .ls-kick-visual-price strong {
+      font-family: var(--ls-font-display);
+      font-size: 24px;
+      color: var(--ls-orange-400);
+    }
+
+    .ls-kick-visual-perks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ls-kick-perk-mini {
+      background: rgba(6, 11, 22, 0.65);
+      border: 1px solid var(--ls-line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--ls-text-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    /* 7. Features Strip */
+    .ls-kick-features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: -12px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .ls-kick-feature-card {
+      background: var(--ls-navy-850);
+      border: 1px solid var(--ls-line);
+      border-radius: var(--ls-radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ls-kick-feature-card:hover {
+      border-color: var(--ls-line-strong);
+      transform: translateY(-2px);
+    }
+
+    .ls-kick-feature-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--ls-blue-400);
+    }
+
+    .ls-kick-feature-icon.is-orange {
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(249, 115, 22, 0.4);
+      color: var(--ls-orange-400);
+    }
+
+    .ls-kick-root .ls-kick-feature-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .ls-kick-root .ls-kick-feature-card p {
+      font-size: 13px;
+      color: var(--ls-text-muted);
+      line-height: 1.5;
+    }
+
+    /* 8. Product Catalog */
+    .ls-kick-catalog-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .ls-kick-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ls-kick-root .ls-kick-filter-btn {
+      padding: 8px 16px;
+      border-radius: var(--ls-radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--ls-navy-850);
+      border: 1px solid var(--ls-line);
+      color: var(--ls-text-soft);
+      transition: all 0.18s ease;
+    }
+
+    .ls-kick-root .ls-kick-filter-btn:hover {
+      border-color: var(--ls-blue-400);
+      color: #ffffff;
+    }
+
+    .ls-kick-root .ls-kick-filter-btn.is-active {
+      background: linear-gradient(135deg, var(--ls-blue-500), var(--ls-blue-600));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px var(--ls-blue-glow);
+    }
+
+    .ls-kick-product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .ls-kick-product-card {
+      background: var(--ls-navy-850);
+      border: 1px solid var(--ls-line);
+      border-radius: var(--ls-radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ls-kick-product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ls-line-strong);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .ls-kick-product-media {
+      position: relative;
+      padding: 18px 16px 12px;
+      background: radial-gradient(circle at 50% 60%, rgba(14, 165, 233, 0.18), rgba(6, 11, 22, 0.85) 75%);
+      border-bottom: 1px solid var(--ls-line);
+      min-height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ls-kick-product-media img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .ls-kick-card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .ls-kick-product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .ls-kick-product-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ls-blue-400);
+      margin-bottom: 4px;
+    }
+
+    .ls-kick-root .ls-kick-product-name {
+      font-family: var(--ls-font-display);
+      font-size: 23px;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .ls-kick-root .ls-kick-product-color {
+      font-size: 13px;
+      color: var(--ls-text-muted);
+      margin-bottom: 12px;
+    }
+
+    .ls-kick-product-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ls-kick-product-price strong {
+      font-family: var(--ls-font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ls-orange-400);
+    }
+
+    .ls-kick-product-price s {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .ls-kick-size-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ls-text-soft);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ls-kick-sizes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .ls-kick-root .ls-kick-size-btn {
+      height: 34px;
+      border-radius: 8px;
+      background: var(--ls-navy-900);
+      border: 1px solid var(--ls-line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ls-text-soft);
+      transition: all 0.15s ease;
+    }
+
+    .ls-kick-root .ls-kick-size-btn:hover {
+      border-color: var(--ls-blue-400);
+      color: #ffffff;
+    }
+
+    .ls-kick-root .ls-kick-size-btn.is-active {
+      background: var(--ls-blue-500);
+      border-color: var(--ls-blue-400);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
+    }
+
+    .ls-kick-product-footer {
+      margin-top: auto;
+    }
+
+    .ls-kick-root .ls-kick-catalog-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--ls-text-muted);
+      text-align: center;
+    }
+
+    /* 9. Care & Booking Calculator */
+    .ls-kick-care-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .ls-kick-panel {
+      background: var(--ls-navy-850);
+      border: 1px solid var(--ls-line);
+      border-radius: var(--ls-radius-lg);
+      padding: 22px;
+    }
+
+    .ls-kick-panel-title {
+      font-family: var(--ls-font-display);
+      font-size: 24px;
+      font-weight: 800;
+      font-style: italic;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ls-kick-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .ls-kick-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ls-text-soft);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .ls-kick-root .ls-kick-input,
+    .ls-kick-root .ls-kick-select,
+    .ls-kick-root .ls-kick-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: var(--ls-radius-sm);
+      background: var(--ls-navy-900);
+      border: 1px solid var(--ls-line);
+      color: #f8fafc;
+      font-size: 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .ls-kick-root .ls-kick-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .ls-kick-root .ls-kick-input:focus,
+    .ls-kick-root .ls-kick-select:focus,
+    .ls-kick-root .ls-kick-textarea:focus {
+      outline: none;
+      border-color: var(--ls-blue-400);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .ls-kick-root .ls-kick-select option {
+      background: #0f1a30;
+      color: #f8fafc;
+    }
+
+    .ls-kick-service-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .ls-kick-service-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--ls-radius-md);
+      background: var(--ls-navy-900);
+      border: 1px solid var(--ls-line);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .ls-kick-service-option:hover {
+      border-color: var(--ls-line-strong);
+    }
+
+    .ls-kick-service-option.is-selected {
+      background: rgba(14, 165, 233, 0.12);
+      border-color: var(--ls-blue-400);
+    }
+
+    .ls-kick-service-option input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--ls-orange-500);
+      flex-shrink: 0;
+    }
+
+    .ls-kick-service-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ls-kick-service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .ls-kick-service-top strong {
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .ls-kick-service-price {
+      font-family: var(--ls-font-display);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ls-orange-400);
+    }
+
+    .ls-kick-root .ls-kick-service-info p {
+      font-size: 12px;
+      color: var(--ls-text-muted);
+      line-height: 1.45;
+    }
+
+    .ls-kick-reglue-tiers {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--ls-line);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .ls-kick-reglue-tiers[hidden] {
+      display: none;
+    }
+
+    .ls-kick-root .ls-kick-tier-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: rgba(6, 11, 22, 0.7);
+      border: 1px solid var(--ls-line);
+      font-size: 12px;
+      color: var(--ls-text-soft);
+      font-weight: 600;
+    }
+
+    .ls-kick-root .ls-kick-tier-btn.is-active {
+      border-color: var(--ls-orange-400);
+      background: rgba(249, 115, 22, 0.16);
+      color: #ffffff;
+    }
+
+    .ls-kick-voucher-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--ls-radius-sm);
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px dashed rgba(249, 115, 22, 0.45);
+      font-size: 12.5px;
+      color: #fed7aa;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .ls-kick-voucher-box input {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--ls-orange-500);
+      flex-shrink: 0;
+    }
+
+    .ls-kick-summary-card {
+      position: relative;
+      background: linear-gradient(165deg, var(--ls-navy-800), var(--ls-navy-900));
+      border: 1px solid var(--ls-line-strong);
+      border-radius: var(--ls-radius-lg);
+      padding: 22px;
+    }
+
+    .ls-kick-summary-list {
+      display: grid;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--ls-line);
+      font-size: 13.5px;
+    }
+
+    .ls-kick-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--ls-text-soft);
+    }
+
+    .ls-kick-summary-row strong {
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .ls-kick-summary-row.is-discount {
+      color: var(--ls-green-400);
+    }
+
+    .ls-kick-summary-row.is-discount strong {
+      color: var(--ls-green-400);
+    }
+
+    .ls-kick-total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ls-kick-total-box span {
+      font-size: 13px;
+      color: var(--ls-text-muted);
+      font-weight: 600;
+    }
+
+    .ls-kick-total-box strong {
+      font-family: var(--ls-font-display);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ls-orange-400);
+      line-height: 1;
+    }
+
+    .ls-kick-eta-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--ls-radius-sm);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 12.5px;
+      color: #e0f2fe;
+      margin-bottom: 16px;
+    }
+
+    .ls-kick-error {
+      display: none;
+      padding: 10px 13px;
+      border-radius: var(--ls-radius-sm);
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .ls-kick-error.is-visible {
+      display: block;
+    }
+
+    .ls-kick-booking-result {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--ls-radius-md);
+      background: rgba(34, 197, 94, 0.10);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+    }
+
+    .ls-kick-booking-result.is-visible {
+      display: block;
+    }
+
+    .ls-kick-resi-display {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--ls-navy-950);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .ls-kick-resi-code {
+      font-family: var(--ls-font-display);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ls-green-400);
+    }
+
+    .ls-kick-result-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    /* 10. Order Tracking (Cek Resi) */
+    .ls-kick-track-card {
+      background: var(--ls-navy-850);
+      border: 1px solid var(--ls-line);
+      border-radius: var(--ls-radius-lg);
+      padding: 24px;
+    }
+
+    .ls-kick-track-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ls-kick-sample-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ls-text-muted);
+      margin-bottom: 22px;
+    }
+
+    .ls-kick-root .ls-kick-chip {
+      padding: 5px 11px;
+      border-radius: var(--ls-radius-full);
+      background: var(--ls-navy-900);
+      border: 1px solid var(--ls-line-strong);
+      color: var(--ls-blue-400);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .ls-kick-root .ls-kick-chip:hover {
+      background: rgba(14, 165, 233, 0.18);
+      color: #ffffff;
+    }
+
+    .ls-kick-track-output {
+      padding: 20px;
+      border-radius: var(--ls-radius-md);
+      background: var(--ls-navy-900);
+      border: 1px solid var(--ls-line);
+    }
+
+    .ls-kick-track-empty {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--ls-text-muted);
+      font-size: 14px;
+    }
+
+    .ls-kick-track-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--ls-line);
+    }
+
+    .ls-kick-track-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .ls-kick-meta-item {
+      background: rgba(15, 26, 48, 0.72);
+      border: 1px solid var(--ls-line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .ls-kick-meta-item small {
+      display: block;
+      font-size: 11px;
+      color: var(--ls-text-muted);
+      margin-bottom: 2px;
+    }
+
+    .ls-kick-meta-item strong {
+      font-size: 13.5px;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .ls-kick-timeline {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ls-kick-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(6, 11, 22, 0.45);
+      border: 1px solid var(--ls-line);
+      opacity: 0.55;
+    }
+
+    .ls-kick-step.is-done,
+    .ls-kick-step.is-current {
+      opacity: 1;
+    }
+
+    .ls-kick-step.is-done {
+      border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .ls-kick-step.is-current {
+      border-color: var(--ls-blue-400);
+      background: rgba(14, 165, 233, 0.14);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .ls-kick-step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--ls-navy-800);
+      color: var(--ls-text-muted);
+      flex-shrink: 0;
+    }
+
+    .ls-kick-step.is-done .ls-kick-step-dot {
+      background: var(--ls-green-500);
+      color: #052e16;
+    }
+
+    .ls-kick-step.is-current .ls-kick-step-dot {
+      background: var(--ls-blue-500);
+      color: #ffffff;
+    }
+
+    .ls-kick-root .ls-kick-step h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .ls-kick-root .ls-kick-step p {
+      font-size: 12px;
+      color: var(--ls-text-muted);
+    }
+
+    .ls-kick-root .ls-kick-storage-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ls-text-muted);
+    }
+
+    /* 11. Testimonials & FAQ */
+    .ls-kick-review-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .ls-kick-review-card {
+      background: var(--ls-navy-850);
+      border: 1px solid var(--ls-line);
+      border-radius: var(--ls-radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ls-kick-stars {
+      color: var(--ls-amber-400);
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    .ls-kick-root .ls-kick-review-text {
+      font-size: 14px;
+      color: var(--ls-text-soft);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .ls-kick-reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--ls-line);
+    }
+
+    .ls-kick-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ls-blue-500), var(--ls-orange-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ls-font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .ls-kick-reviewer strong {
+      display: block;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .ls-kick-reviewer span {
+      font-size: 12px;
+      color: var(--ls-text-muted);
+    }
+
+    .ls-kick-faq-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .ls-kick-faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ls-kick-faq-item {
+      background: var(--ls-navy-850);
+      border: 1px solid var(--ls-line);
+      border-radius: var(--ls-radius-md);
+      overflow: hidden;
+    }
+
+    .ls-kick-faq-item.is-open {
+      border-color: var(--ls-line-strong);
+    }
+
+    .ls-kick-root .ls-kick-faq-trigger {
+      width: 100%;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .ls-kick-faq-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--ls-blue-400);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .ls-kick-faq-item.is-open .ls-kick-faq-icon {
+      transform: rotate(45deg);
+      background: rgba(249, 115, 22, 0.18);
+      color: var(--ls-orange-400);
+    }
+
+    .ls-kick-faq-content {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--ls-text-muted);
+      line-height: 1.65;
+    }
+
+    .ls-kick-faq-item.is-open .ls-kick-faq-content {
+      display: block;
+    }
+
+    /* 12. Location & Map */
+    .ls-kick-location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .ls-kick-info-card {
+      background: var(--ls-navy-850);
+      border: 1px solid var(--ls-line);
+      border-radius: var(--ls-radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .ls-kick-info-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .ls-kick-info-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .ls-kick-info-item svg {
+      color: var(--ls-blue-400);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ls-kick-info-item strong {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ls-text-muted);
+      margin-bottom: 2px;
+    }
+
+    .ls-kick-root .ls-kick-info-item span,
+    .ls-kick-root .ls-kick-info-item a {
+      font-size: 14.5px;
+      color: #ffffff;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .ls-kick-info-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ls-kick-map-wrap {
+      border-radius: var(--ls-radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--ls-line-strong);
+      background: var(--ls-navy-900);
+      min-height: 360px;
+      display: flex;
+    }
+
+    .ls-kick-map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: 0;
+      display: block;
+    }
+
+    /* 13. Footer */
+    .ls-kick-footer {
+      background: #040812;
+      border-top: 1px solid var(--ls-line);
+      padding: 48px 0 28px;
+      font-size: 13.5px;
+      color: var(--ls-text-muted);
+    }
+
+    .ls-kick-footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--ls-line);
+    }
+
+    .ls-kick-root .ls-kick-footer h4 {
+      font-family: var(--ls-font-display);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .ls-kick-root .ls-kick-footer-links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .ls-kick-root .ls-kick-footer-links a:hover {
+      color: var(--ls-blue-400);
+    }
+
+    .ls-kick-footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    /* 14. Floating WhatsApp Button & Toast */
+    .ls-kick-root .ls-kick-wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: var(--ls-radius-full);
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.42);
+      transition: transform 0.2s ease;
+    }
+
+    .ls-kick-root .ls-kick-wa-float:hover {
+      transform: translateY(-3px);
+      color: #ffffff;
+    }
+
+    .ls-kick-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translate(-50%, 16px);
+      background: var(--ls-navy-800);
+      border: 1px solid var(--ls-blue-400);
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: var(--ls-radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .ls-kick-toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* 15. Responsive Breakpoints (Mobile-First) */
+    @media (min-width: 640px) {
+      .ls-kick-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ls-kick-field.is-full {
+        grid-column: 1 / -1;
+      }
+
+      .ls-kick-product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ls-kick-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ls-kick-reglue-tiers {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .ls-kick-track-form {
+        flex-direction: row;
+      }
+
+      .ls-kick-track-form .ls-kick-input {
+        flex: 1;
+      }
+
+      .ls-kick-info-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ls-kick-footer-grid {
+        grid-template-columns: 1.4fr 1fr 1.2fr;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .ls-kick-section {
+        padding: 84px 0;
+      }
+
+      .ls-kick-nav {
+        display: flex;
+      }
+
+      .ls-kick-header-cta {
+        display: inline-flex;
+      }
+
+      .ls-kick-burger,
+      .ls-kick-mobile-menu,
+      .ls-kick-mobile-menu.is-open {
+        display: none;
+      }
+
+      .ls-kick-hero {
+        padding: 72px 0 76px;
+      }
+
+      .ls-kick-hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+      }
+
+      .ls-kick-features-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .ls-kick-product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .ls-kick-care-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+
+      .ls-kick-summary-card {
+        position: sticky;
+        top: 90px;
+      }
+
+      .ls-kick-track-meta {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .ls-kick-timeline {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .ls-kick-step {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .ls-kick-review-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .ls-kick-location-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+      }
+    }
+  </style>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="ls-kick-header">
+    <div class="ls-kick-container ls-kick-nav-wrap">
+      <a href="#ls-kick-beranda" class="ls-kick-brand" aria-label="LS KickStore & Care Beranda">
+        <span class="ls-kick-logo-mark">LS</span>
+        <span class="ls-kick-brand-text">
+          <span class="ls-kick-brand-name">LS KickStore &amp; Care</span>
+          <span class="ls-kick-brand-sub">Cikutra, Bandung &bull; Buka 24 Jam</span>
+        </span>
+      </a>
+
+      <nav class="ls-kick-nav" aria-label="Navigasi Utama">
+        <a href="#ls-kick-beranda">Beranda</a>
+        <a href="#ls-kick-katalog">Katalog</a>
+        <a href="#ls-kick-care">Perawatan 24 Jam</a>
+        <a href="#ls-kick-resi">Cek Resi</a>
+        <a href="#ls-kick-lokasi">Lokasi</a>
+      </nav>
+
+      <div class="ls-kick-nav-actions">
+        <a href="#ls-kick-care" class="ls-kick-btn ls-kick-btn-primary ls-kick-btn-sm ls-kick-header-cta">Pesan Sekarang</a>
+        <button type="button" class="ls-kick-burger" id="ls-kick-burger-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="ls-kick-mobile-menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="ls-kick-mobile-menu" id="ls-kick-mobile-menu">
+      <div class="ls-kick-mobile-links">
+        <a href="#ls-kick-beranda">Beranda</a>
+        <a href="#ls-kick-katalog">Katalog Sepatu</a>
+        <a href="#ls-kick-care">Perawatan 24 Jam</a>
+        <a href="#ls-kick-resi">Cek Resi</a>
+        <a href="#ls-kick-lokasi">Lokasi &amp; Rute</a>
+      </div>
+      <a href="#ls-kick-care" class="ls-kick-btn ls-kick-btn-primary ls-kick-btn-block">Pesan Sekarang</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="ls-kick-beranda" class="ls-kick-hero">
+      <div class="ls-kick-container">
+        <div class="ls-kick-hero-grid">
+          <div>
+            <div class="ls-kick-hero-badges">
+              <span class="ls-kick-badge ls-kick-badge-live"><span class="ls-kick-dot-live"></span> Buka 24 Jam</span>
+              <span class="ls-kick-badge ls-kick-badge-orange">Gratis 1x Deep Clean Tiap Pembelian</span>
+            </div>
+
+            <h1 class="ls-kick-hero-title">
+              Spesialis <span class="ls-kick-accent-blue">Specs Lightspeed Reborn</span> &amp; Care Kilat <span class="ls-kick-accent-orange">24 Jam</span>
+            </h1>
+
+            <p class="ls-kick-hero-desc">
+              Pusat sepatu bola &amp; futsal 100% original sekaligus workshop cuci &amp; reglue kilat di Cikutra, Bandung. Siap antar-jemput langsung ke GOR C-Tra Arena, Widyatama, ITENAS, hingga area Pahlawan/Suci.
+            </p>
+
+            <div class="ls-kick-hero-actions">
+              <a href="#ls-kick-katalog" class="ls-kick-btn ls-kick-btn-primary">Lihat Katalog</a>
+              <a href="#ls-kick-care" class="ls-kick-btn ls-kick-btn-outline">Booking Care 24 Jam</a>
+            </div>
+
+            <div class="ls-kick-hero-stats">
+              <div class="ls-kick-stat">
+                <strong>24 JAM</strong>
+                <span>Garansi selesai perawatan</span>
+              </div>
+              <div class="ls-kick-stat">
+                <strong>100%</strong>
+                <span>Original Specs resmi</span>
+              </div>
+              <div class="ls-kick-stat">
+                <strong>5+ TITIK</strong>
+                <span>Pick-up area Cikutra</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Featured Visual -->
+          <div class="ls-kick-hero-visual" aria-label="Produk unggulan Specs Lightspeed Reborn">
+            <div class="ls-kick-visual-top">
+              <span class="ls-kick-badge ls-kick-badge-blue">Best Seller Futsal &amp; Bola</span>
+              <span class="ls-kick-badge ls-kick-badge-solid-orange">Free Deep Clean</span>
+            </div>
+
+            <div class="ls-kick-visual-stage" id="ls-kick-hero-boot"></div>
+
+            <div class="ls-kick-visual-caption">
+              <div>
+                <span class="ls-kick-product-cat">Specs Lightspeed Reborn IN / FG</span>
+                <h3>Edisi Flame &amp; Navy</h3>
+              </div>
+              <div class="ls-kick-visual-price">
+                <small>Mulai dari</small>
+                <strong>Rp 599.800</strong>
+              </div>
+            </div>
+
+            <div class="ls-kick-visual-perks">
+              <div class="ls-kick-perk-mini">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Ukuran 39 – 44 ready</span>
+              </div>
+              <div class="ls-kick-perk-mini">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                <span>Siap COD / Antar-Jemput</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE PROPOSITIONS -->
+    <div class="ls-kick-container">
+      <div class="ls-kick-features-grid">
+        <div class="ls-kick-feature-card">
+          <div class="ls-kick-feature-icon is-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          </div>
+          <div>
+            <h3>Garansi Selesai 24 Jam</h3>
+            <p>Sepatu tanding besok malam? Cuci &amp; perawatan kami garansi tuntas dalam 24 jam penuh.</p>
+          </div>
+        </div>
+
+        <div class="ls-kick-feature-card">
+          <div class="ls-kick-feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h3>Antar-Jemput Lapangan</h3>
+            <p>Pick-up &amp; drop-off di GOR C-Tra Arena, Widyatama, ITENAS, Futsal Cikutra &amp; Pahlawan/Suci.</p>
+          </div>
+        </div>
+
+        <div class="ls-kick-feature-card">
+          <div class="ls-kick-feature-icon is-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 15.2 6.7 18l1-5.8-4.2-4.1 5.9-.8z"/></svg>
+          </div>
+          <div>
+            <h3>Gratis 1x Deep Clean</h3>
+            <p>Setiap pembelian Specs Lightspeed Reborn baru langsung dapat voucher 1x Deep Clean antibakteri.</p>
+          </div>
+        </div>
+
+        <div class="ls-kick-feature-card">
+          <div class="ls-kick-feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <h3>100% Original &amp; Bergaransi</h3>
+            <p>Box resmi, QC ketat, plus garansi pengerjaan reglue sol kuat untuk lapangan sintetis maupun indoor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KATALOG PRODUK -->
+    <section id="ls-kick-katalog" class="ls-kick-section">
+      <div class="ls-kick-container">
+        <div class="ls-kick-section-head">
+          <span class="ls-kick-eyebrow">Katalog Resmi</span>
+          <h2 class="ls-kick-title">Specs Lightspeed <span class="ls-kick-accent-blue">Reborn</span></h2>
+          <p class="ls-kick-subtitle">Pilih tipe sol (Futsal IN atau Sepak Bola FG) dan ukuran favoritmu (39–44). Setiap pembelian otomatis termasuk promo <strong>Gratis 1x Deep Clean</strong> dan langsung terhubung ke WhatsApp admin.</p>
+        </div>
+
+        <div class="ls-kick-catalog-bar">
+          <div class="ls-kick-filters" role="tablist" aria-label="Filter kategori sepatu">
+            <button type="button" class="ls-kick-filter-btn is-active" data-ls-kick-filter="all" role="tab" aria-selected="true">Semua Model</button>
+            <button type="button" class="ls-kick-filter-btn" data-ls-kick-filter="IN" role="tab" aria-selected="false">Futsal (IN)</button>
+            <button type="button" class="ls-kick-filter-btn" data-ls-kick-filter="FG" role="tab" aria-selected="false">Sepak Bola (FG)</button>
+          </div>
+          <span class="ls-kick-badge ls-kick-badge-orange">Promo Bundling Aktif &bull; Free Deep Clean</span>
+        </div>
+
+        <div class="ls-kick-product-grid" id="ls-kick-product-grid"></div>
+
+        <p class="ls-kick-catalog-note">
+          *Visual ilustratif colorway tersedia. Harga &amp; stok ukuran dapat diperbarui langsung dari array <code>PRODUCTS</code> di dalam kode. Admin akan mengonfirmasi stok real-time via WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <!-- LAYANAN & SIMULASI HARGA PERAWATAN -->
+    <section id="ls-kick-care" class="ls-kick-section ls-kick-section-alt">
+      <div class="ls-kick-container">
+        <div class="ls-kick-section-head">
+          <span class="ls-kick-eyebrow">Workshop Kilat 24 Jam</span>
+          <h2 class="ls-kick-title">Booking &amp; Simulasi <span class="ls-kick-accent-orange">Perawatan</span></h2>
+          <p class="ls-kick-subtitle">Pilih layanan cuci atau reglue, tentukan titik antar-jemput di sekitar Cikutra Bandung, lihat total biaya otomatis, lalu terbitkan kode resi unik untuk langsung dipantau.</p>
+        </div>
+
+        <div class="ls-kick-care-grid">
+          <form class="ls-kick-panel" id="ls-kick-booking-form" novalidate>
+            <div class="ls-kick-panel-title">
+              <span>1. Pilih Layanan Perawatan</span>
+              <span class="ls-kick-badge ls-kick-badge-blue">Garansi 24 Jam</span>
+            </div>
+
+            <div class="ls-kick-service-list" id="ls-kick-service-list">
+              <!-- Fast Clean -->
+              <label class="ls-kick-service-option is-selected" data-service-card="fast">
+                <input type="checkbox" name="ls_service" value="fast" checked>
+                <div class="ls-kick-service-info">
+                  <div class="ls-kick-service-top">
+                    <strong>Fast Clean (Express)</strong>
+                    <span class="ls-kick-service-price">Rp 25.000</span>
+                  </div>
+                  <p>Pembersihan bagian luar (upper &amp; midsole), lap kering higienis, cocok sebelum jadwal tanding berikutnya.</p>
+                </div>
+              </label>
+
+              <!-- Deep Clean -->
+              <label class="ls-kick-service-option" data-service-card="deep">
+                <input type="checkbox" name="ls_service" value="deep">
+                <div class="ls-kick-service-info">
+                  <div class="ls-kick-service-top">
+                    <strong>Deep Clean Antibakteri</strong>
+                    <span class="ls-kick-service-price">Rp 40.000</span>
+                  </div>
+                  <p>Cuci menyeluruh upper, insole, tali, &amp; outsole dengan cairan antibakteri + deodorizer anti bau apek.</p>
+                </div>
+              </label>
+
+              <!-- Reglue Sol -->
+              <div class="ls-kick-service-option" data-service-card="reglue">
+                <input type="checkbox" id="ls-kick-reglue-check" name="ls_service" value="reglue">
+                <div class="ls-kick-service-info">
+                  <div class="ls-kick-service-top">
+                    <label for="ls-kick-reglue-check" style="cursor:pointer;"><strong>Reglue Sol (Perbaikan Sol Mangap)</strong></label>
+                    <span class="ls-kick-service-price">Rp 50.000 – Rp 85.000</span>
+                  </div>
+                  <p>Lem ulang khusus sepatu olahraga bertekanan tinggi agar sol kembali rapat dan tahan gesekan lapangan.</p>
+
+                  <div class="ls-kick-reglue-tiers" id="ls-kick-reglue-tiers" hidden>
+                    <button type="button" class="ls-kick-tier-btn is-active" data-tier-price="50000" data-tier-label="Reglue Sebagian (Ringan)">
+                      <span>Ringan / Ujung</span><strong>Rp 50k</strong>
+                    </button>
+                    <button type="button" class="ls-kick-tier-btn" data-tier-price="65000" data-tier-label="Reglue Sedang (Samping)">
+                      <span>Sedang / Samping</span><strong>Rp 65k</strong>
+                    </button>
+                    <button type="button" class="ls-kick-tier-btn" data-tier-price="85000" data-tier-label="Reglue Full Sol">
+                      <span>Full Reglue</span><strong>Rp 85k</strong>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <label class="ls-kick-voucher-box">
+              <input type="checkbox" id="ls-kick-voucher">
+              <span><strong>Gunakan Voucher Gratis 1x Deep Clean</strong> — khusus pelanggan yang membeli sepatu baru di LS KickStore (potongan otomatis Rp 40.000 jika layanan Deep Clean dipilih; bukti nota dicek saat serah terima).</span>
+            </label>
+
+            <div class="ls-kick-panel-title" style="margin-top: 8px;">
+              <span>2. Data &amp; Titik Antar-Jemput</span>
+            </div>
+
+            <div class="ls-kick-form-grid">
+              <div class="ls-kick-field">
+                <label for="ls-kick-name">Nama Lengkap *</label>
+                <input type="text" id="ls-kick-name" class="ls-kick-input" placeholder="Contoh: Raka Pratama" required>
+              </div>
+
+              <div class="ls-kick-field">
+                <label for="ls-kick-phone">Nomor WhatsApp *</label>
+                <input type="tel" id="ls-kick-phone" class="ls-kick-input" placeholder="Contoh: 081234567890" required>
+              </div>
+
+              <div class="ls-kick-field">
+                <label for="ls-kick-shoe">Sepatu / Warna *</label>
+                <input type="text" id="ls-kick-shoe" class="ls-kick-input" placeholder="Contoh: Specs Lightspeed Biru" required>
+              </div>
+
+              <div class="ls-kick-field">
+                <label for="ls-kick-qty">Jumlah Pasang</label>
+                <input type="number" id="ls-kick-qty" class="ls-kick-input" min="1" max="10" value="1">
+              </div>
+
+              <div class="ls-kick-field is-full">
+                <label for="ls-kick-pickup">Titik Antar-Jemput Lapangan / Kampus *</label>
+                <select id="ls-kick-pickup" class="ls-kick-select">
+                  <option value="Drop-off Workshop (Jl. Terusan Cikutra Baru No. 8)" data-fee="0">Drop-off Workshop — Jl. Terusan Cikutra Baru No. 8 (Gratis)</option>
+                  <option value="GOR C-Tra Arena (Pick-up & Drop-off)" data-fee="0">GOR C-Tra Arena (Gratis Antar-Jemput)</option>
+                  <option value="Lapangan Futsal Cikutra (Pick-up & Drop-off)" data-fee="0">Lapangan Futsal Cikutra (Gratis Antar-Jemput)</option>
+                  <option value="Kampus Widyatama (Pick-up & Drop-off)" data-fee="0">Kampus Widyatama (Gratis Antar-Jemput)</option>
+                  <option value="Kampus ITENAS (Pick-up & Drop-off)" data-fee="0">Kampus ITENAS (Gratis Antar-Jemput)</option>
+                  <option value="Area Pahlawan / Suci (Pick-up & Drop-off)" data-fee="0">Area Pahlawan / Suci (Gratis Antar-Jemput)</option>
+                </select>
+              </div>
+
+              <div class="ls-kick-field is-full">
+                <label for="ls-kick-notes">Catatan Waktu / Detail Kerusakan (Opsional)</label>
+                <textarea id="ls-kick-notes" class="ls-kick-textarea" placeholder="Contoh: Jemput jam 19.00 di parkiran selatan GOR, bagian depan sol kiri sedikit terbuka."></textarea>
+              </div>
+            </div>
+
+            <div class="ls-kick-error" id="ls-kick-booking-error" role="alert"></div>
+
+            <button type="submit" class="ls-kick-btn ls-kick-btn-primary ls-kick-btn-block">
+              Generate Kode Resi &amp; Siapkan Pesan WhatsApp
+            </button>
+          </form>
+
+          <!-- Live Calculation Summary -->
+          <aside class="ls-kick-summary-card" aria-live="polite">
+            <div class="ls-kick-panel-title">
+              <span>Ringkasan Biaya</span>
+              <span class="ls-kick-badge ls-kick-badge-orange" id="ls-kick-summary-qty">1 Pasang</span>
+            </div>
+
+            <div class="ls-kick-summary-list" id="ls-kick-summary-list"></div>
+
+            <div class="ls-kick-total-box">
+              <span>Total Estimasi</span>
+              <strong id="ls-kick-total-price">Rp 25.000</strong>
+            </div>
+
+            <div class="ls-kick-eta-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              <div>
+                <strong>Estimasi Selesai (SLA 24 Jam):</strong><br>
+                <span id="ls-kick-eta-text">Maksimal 24 jam setelah sepatu diterima.</span>
+              </div>
+            </div>
+
+            <p style="font-size:12px; color:var(--ls-text-muted); line-height:1.55;">
+              Pembayaran dapat dilakukan saat pengantaran/pengambilan (tunai / QRIS / transfer). Kode resi otomatis disimpan di browser ini agar bisa langsung dicek di menu <strong>Cek Resi</strong>.
+            </p>
+
+            <div class="ls-kick-booking-result" id="ls-kick-booking-result">
+              <span class="ls-kick-badge ls-kick-badge-live">Booking Tercatat!</span>
+              <p style="font-size:13px; color:#dcfce7; margin-top:8px;">Simpan kode resi di bawah ini lalu kirim detail booking ke WhatsApp admin untuk konfirmasi penjemputan:</p>
+
+              <div class="ls-kick-resi-display">
+                <span class="ls-kick-resi-code" id="ls-kick-new-resi">LS-2026-000</span>
+                <button type="button" class="ls-kick-btn ls-kick-btn-outline ls-kick-btn-sm" id="ls-kick-copy-resi">Salin Resi</button>
+              </div>
+
+              <div class="ls-kick-result-actions">
+                <a href="https://wa.me/6283872090640" target="_blank" rel="noopener noreferrer" class="ls-kick-btn ls-kick-btn-wa ls-kick-btn-block" id="ls-kick-send-wa">
+                  Kirim Detail Booking ke WhatsApp
+                </a>
+                <button type="button" class="ls-kick-btn ls-kick-btn-outline ls-kick-btn-sm ls-kick-btn-block" id="ls-kick-jump-track">
+                  Lacak Resi Ini Sekarang
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE ORDER TRACKING (CEK RESI) -->
+    <section id="ls-kick-resi" class="ls-kick-section">
+      <div class="ls-kick-container">
+        <div class="ls-kick-section-head">
+          <span class="ls-kick-eyebrow">Live Order Tracking</span>
+          <h2 class="ls-kick-title">Cek Status <span class="ls-kick-accent-blue">Resi Sepatu</span></h2>
+          <p class="ls-kick-subtitle">Masukkan kode resi kamu untuk memantau progres perawatan 24 jam secara real-time. Resi baru yang dibuat dari form di atas langsung terhubung otomatis.</p>
+        </div>
+
+        <div class="ls-kick-track-card">
+          <form class="ls-kick-track-form" id="ls-kick-track-form">
+            <input type="text" id="ls-kick-track-input" class="ls-kick-input" placeholder="Masukkan kode resi, misal: LS-2026-001" aria-label="Kode Resi" autocomplete="off">
+            <button type="submit" class="ls-kick-btn ls-kick-btn-electric">Cek Status</button>
+          </form>
+
+          <div class="ls-kick-sample-wrap" id="ls-kick-sample-chips">
+            <span>Coba resi contoh:</span>
+            <button type="button" class="ls-kick-chip" data-ls-kick-resi="LS-2026-001">LS-2026-001</button>
+            <button type="button" class="ls-kick-chip" data-ls-kick-resi="LS-2026-002">LS-2026-002</button>
+          </div>
+
+          <div class="ls-kick-track-output" id="ls-kick-track-output" aria-live="polite">
+            <div class="ls-kick-track-empty">
+              Pilih salah satu resi contoh di atas atau masukkan kode resi booking kamu untuk melihat progres pengerjaan.
+            </div>
+          </div>
+
+          <p class="ls-kick-storage-note">
+            *Status resi baru disimpan di <code>localStorage</code> browser perangkat ini (mode demonstrasi mandiri tanpa database server). Admin tetap mengonfirmasi progres terbaru via WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI & FAQ -->
+    <section id="ls-kick-testimoni" class="ls-kick-section ls-kick-section-alt">
+      <div class="ls-kick-container">
+        <div class="ls-kick-section-head is-center">
+          <span class="ls-kick-eyebrow">Kata Pemain Bandung</span>
+          <h2 class="ls-kick-title">Testimoni &amp; <span class="ls-kick-accent-orange">Tanya Jawab</span></h2>
+          <p class="ls-kick-subtitle">Dipercaya pemain futsal, anak kampus, dan komunitas mini soccer sekitar Cikutra, Pahlawan, dan Suci.</p>
+        </div>
+
+        <div class="ls-kick-review-grid">
+          <article class="ls-kick-review-card">
+            <div class="ls-kick-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="ls-kick-review-text">“Beli Specs Lightspeed Reborn IN langsung dapat gratis 1x Deep Clean. Sepatu ori, ukuran pas, sore pesan malamnya sudah bisa dipakai sparring di GOR C-Tra Arena!”</p>
+            <div class="ls-kick-reviewer">
+              <div class="ls-kick-avatar">DP</div>
+              <div>
+                <strong>Dimas Pratama</strong>
+                <span>Member Rutin GOR C-Tra Arena &bull; Cikutra</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ls-kick-review-card">
+            <div class="ls-kick-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="ls-kick-review-text">“Abis turnamen kampus sepatu becek banget dan besoknya main lagi. Pesen Deep Clean jam 10 malam, dijemput di dekat gerbang ITENAS, besok sorenya udah wangi dan kering total.”</p>
+            <div class="ls-kick-reviewer">
+              <div class="ls-kick-avatar">FR</div>
+              <div>
+                <strong>Fauzan Ramadhan</strong>
+                <span>Mahasiswa ITENAS Bandung</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ls-kick-review-card">
+            <div class="ls-kick-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="ls-kick-review-text">“Sol sepatu futsal gue sempat mangap lumayan parah. Di-reglue full di LS KickStore hasilnya rapi banget, lem nggak beleber, udah dipakai 2 bulan masih nempel kenceng.”</p>
+            <div class="ls-kick-reviewer">
+              <div class="ls-kick-avatar">NA</div>
+              <div>
+                <strong>Naufal Aziz</strong>
+                <span>Mahasiswa Widyatama &bull; Tim Futsal Kampus</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="ls-kick-faq-wrap">
+          <div class="ls-kick-faq-list" id="ls-kick-faq-list">
+            <div class="ls-kick-faq-item is-open">
+              <button type="button" class="ls-kick-faq-trigger" aria-expanded="true">
+                <span>Apakah layanan perawatan benar-benar selesai dalam 24 jam?</span>
+                <span class="ls-kick-faq-icon">+</span>
+              </button>
+              <div class="ls-kick-faq-content">
+                Ya! Kami beroperasi 24 jam penuh dengan alur kerja bergiliran sehingga Fast Clean maupun Deep Clean antibakteri bergaransi selesai maksimal 24 jam sejak sepatu diterima (untuk Reglue Full Sol tetap kami prioritaskan 24 jam dengan pengeringan/pressing terkontrol agar daya rekat maksimal).
+              </div>
+            </div>
+
+            <div class="ls-kick-faq-item">
+              <button type="button" class="ls-kick-faq-trigger" aria-expanded="false">
+                <span>Bagaimana garansi untuk layanan Reglue Sol?</span>
+                <span class="ls-kick-faq-icon">+</span>
+              </button>
+              <div class="ls-kick-faq-content">
+                Setiap pengerjaan Reglue Sol mendapatkan garansi rekat ulang gratis selama 14 hari pemakaian normal apabila bagian yang sama kembali terbuka. Cukup bawa sepatu atau kirim foto serta kode resi melalui WhatsApp kami.
+              </div>
+            </div>
+
+            <div class="ls-kick-faq-item">
+              <button type="button" class="ls-kick-faq-trigger" aria-expanded="false">
+                <span>Mana saja area antar-jemput (pick-up &amp; drop-off)?</span>
+                <span class="ls-kick-faq-icon">+</span>
+              </button>
+              <div class="ls-kick-faq-content">
+                Kami melayani antar-jemput gratis di sekitar Cikutra Bandung: Workshop Jl. Terusan Cikutra Baru No. 8, GOR C-Tra Arena, Lapangan Futsal Cikutra, Kampus Widyatama, Kampus ITENAS, serta area Pahlawan/Suci. Di luar titik tersebut tetap bisa dijangkau dengan konfirmasi ongkir ringan via WhatsApp.
+              </div>
+            </div>
+
+            <div class="ls-kick-faq-item">
+              <button type="button" class="ls-kick-faq-trigger" aria-expanded="false">
+                <span>Bagaimana cara klaim Gratis 1x Deep Clean saat beli sepatu?</span>
+                <span class="ls-kick-faq-icon">+</span>
+              </button>
+              <div class="ls-kick-faq-content">
+                Setiap pembelian Specs Lightspeed Reborn baru di LS KickStore otomatis mendapat voucher 1x Deep Clean antibakteri (senilai Rp 40.000) yang bisa dipakai kapan saja. Saat booking di website, cukup centang opsi voucher dan tunjukkan bukti transaksi kepada admin.
+              </div>
+            </div>
+
+            <div class="ls-kick-faq-item">
+              <button type="button" class="ls-kick-faq-trigger" aria-expanded="false">
+                <span>Apakah semua Specs Lightspeed Reborn yang dijual 100% original?</span>
+                <span class="ls-kick-faq-icon">+</span>
+              </button>
+              <div class="ls-kick-faq-content">
+                100% original lengkap dengan box resmi. Kamu juga bisa cek langsung ke workshop kami di Jl. Terusan Cikutra Baru No. 8 atau meminta foto/video detail sepatu sebelum transaksi melalui WhatsApp 0838-7209-0640.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOKASI & PETA INTERAKTIF -->
+    <section id="ls-kick-lokasi" class="ls-kick-section">
+      <div class="ls-kick-container">
+        <div class="ls-kick-section-head">
+          <span class="ls-kick-eyebrow">Kunjungi Toko &amp; Workshop</span>
+          <h2 class="ls-kick-title">Lokasi Resmi <span class="ls-kick-accent-blue">Ls kickstore</span></h2>
+          <p class="ls-kick-subtitle">Datang langsung untuk fitting ukuran Specs Lightspeed Reborn atau drop-off sepatu kapan saja — kami buka 24 jam setiap hari.</p>
+        </div>
+
+        <div class="ls-kick-location-grid">
+          <div class="ls-kick-info-card">
+            <div class="ls-kick-info-list">
+              <div class="ls-kick-info-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <div>
+                  <strong>Nama Profil Google</strong>
+                  <span>LS KickStore &amp; Care (Ls kickstore)</span>
+                </div>
+              </div>
+
+              <div class="ls-kick-info-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <strong>Alamat Lengkap</strong>
+                  <span id="ls-kick-address-text">Jl. Terusan Cikutra Baru No. 8, Neglasari, Kec. Cibeunying Kaler, Kota Bandung, Jawa Barat 40124</span>
+                </div>
+              </div>
+
+              <div class="ls-kick-info-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <div>
+                  <strong>WhatsApp &amp; Telepon</strong>
+                  <a href="https://wa.me/6283872090640" target="_blank" rel="noopener noreferrer">0838-7209-0640</a>
+                </div>
+              </div>
+
+              <div class="ls-kick-info-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                <div>
+                  <strong>Jam Operasional</strong>
+                  <span style="color: var(--ls-green-400);">Buka 24 Jam (Senin – Minggu)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ls-kick-info-actions">
+              <a href="https://www.google.com/maps/place/Ls+kickstore/@-6.8969578,107.6408672,15z/data=!4m15!1m8!3m7!1s0x2e68e7736912de91:0x6818099cf713f63!2sLs+kickstore!8m2!3d-6.8969578!4d107.6408582!10e5!16s%2Fg%2F11_0xjbx62!3m5!1s0x2e68e7736912de91:0x6818099cf713f63!8m2!3d-6.8969578!4d107.6408582!16s%2Fg%2F11_0xjbx62" target="_blank" rel="noopener noreferrer" class="ls-kick-btn ls-kick-btn-electric">
+                Buka Rute Google Maps
+              </a>
+              <a href="https://wa.me/6283872090640?text=Halo%20LS%20KickStore%20%26%20Care%2C%20saya%20ingin%20tanya%20seputar%20sepatu%20%2F%20perawatan%2024%20jam." target="_blank" rel="noopener noreferrer" class="ls-kick-btn ls-kick-btn-wa">
+                Hubungi WhatsApp
+              </a>
+              <button type="button" class="ls-kick-btn ls-kick-btn-outline" id="ls-kick-copy-address" style="grid-column: 1 / -1;">
+                Salin Alamat Lengkap
+              </button>
+            </div>
+          </div>
+
+          <div class="ls-kick-map-wrap">
+            <iframe
+              title="Peta Lokasi Ls kickstore Bandung"
+              src="https://maps.google.com/maps?q=-6.8969578,107.6408582&amp;hl=id&amp;z=16&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ls-kick-footer">
+    <div class="ls-kick-container">
+      <div class="ls-kick-footer-grid">
+        <div>
+          <div class="ls-kick-brand" style="margin-bottom: 12px;">
+            <span class="ls-kick-logo-mark">LS</span>
+            <span class="ls-kick-brand-text">
+              <span class="ls-kick-brand-name">LS KickStore &amp; Care</span>
+              <span class="ls-kick-brand-sub">Retail &amp; 24H Footwear Care</span>
+            </span>
+          </div>
+          <p style="max-width: 360px; line-height: 1.65;">
+            Toko sepatu bola &amp; futsal Specs Lightspeed Reborn 100% original sekaligus jasa cuci &amp; reglue kilat 24 jam dengan layanan antar-jemput lapangan dan kampus sekitar Cikutra, Bandung.
+          </p>
+        </div>
+
+        <div>
+          <h4>Menu Cepat</h4>
+          <div class="ls-kick-footer-links">
+            <a href="#ls-kick-beranda">Beranda</a>
+            <a href="#ls-kick-katalog">Katalog Specs Lightspeed Reborn</a>
+            <a href="#ls-kick-care">Booking Perawatan 24 Jam</a>
+            <a href="#ls-kick-resi">Cek Status Resi</a>
+            <a href="#ls-kick-lokasi">Lokasi &amp; Peta</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Kontak &amp; Lokasi</h4>
+          <div class="ls-kick-footer-links">
+            <span>Jl. Terusan Cikutra Baru No. 8, Neglasari, Kec. Cibeunying Kaler, Kota Bandung, Jawa Barat 40124</span>
+            <a href="https://wa.me/6283872090640" target="_blank" rel="noopener noreferrer" style="color:var(--ls-green-400); font-weight:700;">WhatsApp: 0838-7209-0640</a>
+            <span style="color:var(--ls-orange-400); font-weight:700;">Jam Operasional: Buka 24 Jam</span>
+            <a href="https://www.google.com/maps/place/Ls+kickstore/@-6.8969578,107.6408672,15z/data=!4m15!1m8!3m7!1s0x2e68e7736912de91:0x6818099cf713f63!2sLs+kickstore!8m2!3d-6.8969578!4d107.6408582!10e5!16s%2Fg%2F11_0xjbx62!3m5!1s0x2e68e7736912de91:0x6818099cf713f63!8m2!3d-6.8969578!4d107.6408582!16s%2Fg%2F11_0xjbx62" target="_blank" rel="noopener noreferrer" style="color:var(--ls-blue-400);">Lihat di Google Maps (Ls kickstore) &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ls-kick-footer-bottom">
+        <span>&copy; <span id="ls-kick-year">2026</span> LS KickStore &amp; Care (Ls kickstore) Bandung. All rights reserved.</span>
+        <span>Siap Melayani 24 Jam &bull; Cikutra, Bandung</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP CTA -->
+  <a href="https://wa.me/6283872090640?text=Halo%20LS%20KickStore%20%26%20Care%2C%20saya%20ingin%20konsultasi%20sepatu%20%2F%20perawatan%2024%20jam." target="_blank" rel="noopener noreferrer" class="ls-kick-wa-float" aria-label="Chat WhatsApp LS KickStore & Care">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.08.12.08.69-.16 1.37z"/></svg>
+    <span>Chat WA 24 Jam</span>
+  </a>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="ls-kick-toast" id="ls-kick-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.getElementById('ls-kick-app');
+      if (!root || root.getAttribute('data-ls-kick-init') === '1') return;
+      root.setAttribute('data-ls-kick-init', '1');
+
+      /* ======================== CONFIG ======================== */
+      var WA_NUMBER = '6283872090640';
+      var STORAGE_KEY = 'ls_kickstore_orders_v1';
+      var SIZES = [39, 40, 41, 42, 43, 44];
+
+      // Anda bisa mengganti field "image" dari '' ke URL foto asli WordPress Media Library Anda
+      var PRODUCTS = [
+        {
+          id: 'lsr-flame-in',
+          name: 'Lightspeed Reborn IN',
+          type: 'IN',
+          categoryLabel: 'Futsal Indoor (IN)',
+          colorway: 'Flame Orange / Deep Navy',
+          price: 599800,
+          comparePrice: 649800,
+          badge: 'Best Seller',
+          primary: '#f97316',
+          secondary: '#0b1222',
+          accent: '#38bdf8',
+          sole: '#e2e8f0',
+          image: ''
+        },
+        {
+          id: 'lsr-electric-in',
+          name: 'Lightspeed Reborn IN',
+          type: 'IN',
+          categoryLabel: 'Futsal Indoor (IN)',
+          colorway: 'Electric Blue / Ice White',
+          price: 599800,
+          comparePrice: 649800,
+          badge: 'Favorit Kampus',
+          primary: '#0ea5e9',
+          secondary: '#f8fafc',
+          accent: '#f97316',
+          sole: '#0ea5e9',
+          image: ''
+        },
+        {
+          id: 'lsr-midnight-in',
+          name: 'Lightspeed Reborn IN',
+          type: 'IN',
+          categoryLabel: 'Futsal Indoor (IN)',
+          colorway: 'Stealth Slate / Neon Cyan',
+          price: 619800,
+          comparePrice: 669800,
+          badge: 'Edisi Terbatas',
+          primary: '#1e293b',
+          secondary: '#060b16',
+          accent: '#22d3ee',
+          sole: '#334155',
+          image: ''
+        },
+        {
+          id: 'lsr-solar-fg',
+          name: 'Lightspeed Reborn FG',
+          type: 'FG',
+          categoryLabel: 'Sepak Bola (FG)',
+          colorway: 'Solar White / Electric Blue',
+          price: 629800,
+          comparePrice: 689800,
+          badge: 'Baru Masuk',
+          primary: '#f1f5f9',
+          secondary: '#0284c7',
+          accent: '#f97316',
+          sole: '#0f172a',
+          image: ''
+        },
+        {
+          id: 'lsr-blaze-fg',
+          name: 'Lightspeed Reborn FG',
+          type: 'FG',
+          categoryLabel: 'Sepak Bola (FG)',
+          colorway: 'Magma Red / Midnight Black',
+          price: 629800,
+          comparePrice: 689800,
+          badge: 'Stok Terbatas',
+          primary: '#ef4444',
+          secondary: '#0b1222',
+          accent: '#fbbf24',
+          sole: '#111827',
+          image: ''
+        },
+        {
+          id: 'lsr-royal-fg',
+          name: 'Lightspeed Reborn FG',
+          type: 'FG',
+          categoryLabel: 'Sepak Bola (FG)',
+          colorway: 'Cobalt Blue / Energetic Orange',
+          price: 649800,
+          comparePrice: 699800,
+          badge: 'Pro Edition',
+          primary: '#2563eb',
+          secondary: '#0b1222',
+          accent: '#f97316',
+          sole: '#0ea5e9',
+          image: ''
+        }
+      ];
+
+      var TRACK_STEPS = [
+        { title: 'Pesanan Diterima', desc: 'Kode resi terbit & jadwal dikonfirmasi.' },
+        { title: 'Pick-up / Inspeksi', desc: 'Sepatu tiba di workshop & dicek kondisi.' },
+        { title: 'Proses Pengerjaan', desc: 'Cuci antibakteri atau reglue sedang berjalan.' },
+        { title: 'QC & Sterilisasi', desc: 'Pengeringan final, deodorizer & cek lem.' },
+        { title: 'Siap Diambil / Diantar', desc: 'Selesai tepat waktu & siap dipakai tanding.' }
+      ];
+
+      var DEFAULT_ORDERS = {
+        'LS-2026-001': {
+          code: 'LS-2026-001',
+          customer: 'Rizal F. (Cikutra)',
+          shoe: 'Specs Lightspeed Reborn IN — Biru',
+          services: ['Deep Clean Antibakteri'],
+          qty: 1,
+          location: 'GOR C-Tra Arena',
+          total: 40000,
+          statusIndex: 2,
+          statusLabel: 'Proses Pengerjaan',
+          createdAt: '23 Des 2026, 14:20 WIB',
+          eta: '24 Des 2026, 14:20 WIB',
+          notes: 'Pencucian menyeluruh + deodorizer.'
+        },
+        'LS-2026-002': {
+          code: 'LS-2026-002',
+          customer: 'Naufal A. (ITENAS)',
+          shoe: 'Specs Lightspeed Reborn FG — Putih/Oranye',
+          services: ['Fast Clean', 'Reglue Full Sol'],
+          qty: 1,
+          location: 'Kampus ITENAS',
+          total: 110000,
+          statusIndex: 4,
+          statusLabel: 'Siap Diambil / Diantar',
+          createdAt: '22 Des 2026, 19:00 WIB',
+          eta: '23 Des 2026, 19:00 WIB',
+          notes: 'Sudah lulus QC, lem rapat & siap antar.'
+        }
+      };
+
+      /* ======================== HELPERS ======================== */
+      function formatRupiah(num) {
+        return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function buildWaLink(message) {
+        return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+      }
+
+      var toastTimer;
+      function showToast(msg) {
+        var el = document.getElementById('ls-kick-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('is-show');
+        }, 2600);
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg);
+          }).catch(function () {
+            fallbackCopy(text, okMsg);
+          });
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(okMsg);
+      }
+
+      function formatDateID(date) {
+        try {
+          return date.toLocaleString('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          }).replace('.', ':') + ' WIB';
+        } catch (e) {
+          return date.toISOString();
+        }
+      }
+
+      function renderBootSvg(p) {
+        var studs = p.type === 'FG'
+          ? '<path d="M54 143l-3 10h9l2-10zM86 143l-2 10h9l1-10zM120 144l1 10h9l-1-10zM176 144l2 10h9l-3-10zM212 142l3 10h9l-4-10zM246 138l4 10h8l-5-10z" fill="' + p.accent + '"/>'
+          : '<path d="M40 141c38 4 176 5 224-5l-4 8c-46 9-182 9-219 4z" fill="' + p.accent + '" opacity="0.9"/>';
+
+        return '' +
+          '<svg viewBox="0 0 320 175" width="100%" height="158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi ' + escapeHtml(p.name + ' ' + p.colorway) + '">' +
+            '<ellipse cx="160" cy="158" rx="122" ry="11" fill="rgba(0,0,0,0.45)"/>' +
+            '<path d="M36 136 C42 145, 76 147, 134 147 C200 147, 250 143, 276 132 C282 128, 281 122, 272 122 L38 124 Z" fill="' + p.sole + '"/>' +
+            studs +
+            '<path d="M36 127 C34 102, 42 66, 56 44 C64 32, 74 32, 82 46 C94 65, 118 74, 146 66 C168 60, 184 74, 212 91 C240 107, 272 110, 277 124 C279 130, 268 134, 246 136 C192 141, 100 140, 42 135 Z" fill="' + p.primary + '" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>' +
+            '<path d="M40 129 C40 104, 48 68, 62 46 C70 58, 79 69, 98 83 L118 132 L42 132 Z" fill="' + p.secondary + '" opacity="0.92"/>' +
+            '<path d="M98 122 L176 80 L194 87 L126 128 Z" fill="' + p.accent + '"/>' +
+            '<path d="M138 129 L204 93 L218 99 L160 132 Z" fill="#ffffff" opacity="0.9"/>' +
+            '<path d="M150 67 L170 76 M160 72 L180 81 M171 78 L190 86 M183 84 L201 92" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.88"/>' +
+            '<path d="M54 54 C64 62, 76 62, 86 52" fill="none" stroke="' + p.accent + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<text x="58" y="114" fill="rgba(255,255,255,0.6)" font-family="Barlow Condensed, Arial, sans-serif" font-size="13" font-weight="800" font-style="italic" letter-spacing="1.2">REBORN</text>' +
+          '</svg>';
+      }
+
+      /* ======================== LOCAL STORAGE ORDERS ======================== */
+      function loadUserOrders() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveUserOrder(order) {
+        try {
+          var current = loadUserOrders();
+          current[order.code] = order;
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+        } catch (e) {
+          // Abaikan jika browser membatasi localStorage
+        }
+      }
+
+      function getAllOrders() {
+        var merged = {};
+        var k;
+        for (k in DEFAULT_ORDERS) {
+          if (Object.prototype.hasOwnProperty.call(DEFAULT_ORDERS, k)) {
+            merged[k] = DEFAULT_ORDERS[k];
+          }
+        }
+        var userOrders = loadUserOrders();
+        for (k in userOrders) {
+          if (Object.prototype.hasOwnProperty.call(userOrders, k)) {
+            merged[k] = userOrders[k];
+          }
+        }
+        return merged;
+      }
+
+      function generateReceiptCode() {
+        var all = getAllOrders();
+        var year = new Date().getFullYear();
+        var code = '';
+        for (var i = 0; i < 30; i++) {
+          var num = Math.floor(100 + Math.random() * 900);
+          code = 'LS-' + year + '-' + num;
+          if (!all[code]) return code;
+        }
+        return 'LS-' + year + '-' + String(Date.now()).slice(-4);
+      }
+
+      /* ======================== INIT YEAR & HERO BOOT ======================== */
+      var yearEl = document.getElementById('ls-kick-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      var heroBoot = document.getElementById('ls-kick-hero-boot');
+      if (heroBoot) heroBoot.innerHTML = renderBootSvg(PRODUCTS[0]);
+
+      /* ======================== MOBILE MENU ======================== */
+      var burgerBtn = document.getElementById('ls-kick-burger-btn');
+      var mobileMenu = document.getElementById('ls-kick-mobile-menu');
+      if (burgerBtn && mobileMenu) {
+        burgerBtn.addEventListener('click', function () {
+          var open = mobileMenu.classList.toggle('is-open');
+          burgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        mobileMenu.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            mobileMenu.classList.remove('is-open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      /* ======================== PRODUCT CATALOG ======================== */
+      var selectedSizes = {};
+      PRODUCTS.forEach(function (p) { selectedSizes[p.id] = 41; });
+      var activeFilter = 'all';
+
+      var productGrid = document.getElementById('ls-kick-product-grid');
+
+      function buildProductWa(p, size) {
+        var msg = [
+          'Halo LS KickStore & Care, saya ingin memesan sepatu:',
+          '',
+          '• Model: Specs ' + p.name,
+          '• Tipe Sol: ' + p.categoryLabel,
+          '• Warna: ' + p.colorway,
+          '• Ukuran: ' + size,
+          '• Harga: ' + formatRupiah(p.price),
+          '• Promo: Gratis 1x Deep Clean Antibakteri',
+          '',
+          'Mohon info ketersediaan stok & opsi pengambilan / antar area Cikutra Bandung. Terima kasih!'
+        ].join('\n');
+        return buildWaLink(msg);
+      }
+
+      function renderCatalog() {
+        if (!productGrid) return;
+        var list = PRODUCTS.filter(function (p) {
+          return activeFilter === 'all' || p.type === activeFilter;
+        });
+
+        productGrid.innerHTML = list.map(function (p) {
+          var chosen = selectedSizes[p.id] || 41;
+          var media = p.image
+            ? '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml('Specs ' + p.name + ' ' + p.colorway) + '" loading="lazy">'
+            : renderBootSvg(p);
+
+          var sizeButtons = SIZES.map(function (sz) {
+            return '<button type="button" class="ls-kick-size-btn' + (sz === chosen ? ' is-active' : '') + '" data-product-id="' + p.id + '" data-size="' + sz + '">' + sz + '</button>';
+          }).join('');
+
+          return '' +
+            '<article class="ls-kick-product-card" data-card-id="' + p.id + '">' +
+              '<div class="ls-kick-product-media">' +
+                '<div class="ls-kick-card-badges">' +
+                  '<span class="ls-kick-badge ls-kick-badge-blue">' + escapeHtml(p.type) + ' &bull; ' + escapeHtml(p.badge) + '</span>' +
+                  '<span class="ls-kick-badge ls-kick-badge-solid-orange">Gratis 1x Deep Clean</span>' +
+                '</div>' +
+                media +
+              '</div>' +
+              '<div class="ls-kick-product-body">' +
+                '<span class="ls-kick-product-cat">' + escapeHtml(p.categoryLabel) + '</span>' +
+                '<h3 class="ls-kick-product-name">Specs ' + escapeHtml(p.name) + '</h3>' +
+                '<p class="ls-kick-product-color">' + escapeHtml(p.colorway) + '</p>' +
+                '<div class="ls-kick-product-price">' +
+                  '<strong>' + formatRupiah(p.price) + '</strong>' +
+                  '<s>' + formatRupiah(p.comparePrice) + '</s>' +
+                '</div>' +
+                '<div class="ls-kick-size-label">' +
+                  '<span>Pilih Ukuran (EU)</span>' +
+                  '<strong data-selected-size-for="' + p.id + '" style="color:var(--ls-blue-400);">Size ' + chosen + '</strong>' +
+                '</div>' +
+                '<div class="ls-kick-sizes">' + sizeButtons + '</div>' +
+                '<div class="ls-kick-product-footer">' +
+                  '<a href="' + buildProductWa(p, chosen) + '" target="_blank" rel="noopener noreferrer" class="ls-kick-btn ls-kick-btn-wa ls-kick-btn-block" data-wa-btn-for="' + p.id + '">' +
+                    'Pesan via WhatsApp' +
+                  '</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }).join('');
+      }
+
+      if (productGrid) {
+        productGrid.addEventListener('click', function (e) {
+          var btn = e.target.closest('.ls-kick-size-btn');
+          if (!btn) return;
+          var pid = btn.getAttribute('data-product-id');
+          var sz = Number(btn.getAttribute('data-size'));
+          var product = PRODUCTS.find(function (x) { return x.id === pid; });
+          if (!product) return;
+
+          selectedSizes[pid] = sz;
+          var card = productGrid.querySelector('[data-card-id="' + pid + '"]');
+          if (!card) return;
+
+          var allBtns = card.querySelectorAll('.ls-kick-size-btn');
+          for (var i = 0; i < allBtns.length; i++) {
+            allBtns[i].classList.toggle('is-active', Number(allBtns[i].getAttribute('data-size')) === sz);
+          }
+
+          var label = card.querySelector('[data-selected-size-for="' + pid + '"]');
+          if (label) label.textContent = 'Size ' + sz;
+
+          var waBtn = card.querySelector('[data-wa-btn-for="' + pid + '"]');
+          if (waBtn) waBtn.setAttribute('href', buildProductWa(product, sz));
+        });
+      }
+
+      var filterBtns = root.querySelectorAll('[data-ls-kick-filter]');
+      for (var fi = 0; fi < filterBtns.length; fi++) {
+        filterBtns[fi].addEventListener('click', function () {
+          activeFilter = this.getAttribute('data-ls-kick-filter');
+          for (var j = 0; j < filterBtns.length; j++) {
+            var active = filterBtns[j] === this;
+            filterBtns[j].classList.toggle('is-active', active);
+            filterBtns[j].setAttribute('aria-selected', active ? 'true' : 'false');
+          }
+          renderCatalog();
+        });
+      }
+
+      renderCatalog();
+
+      /* ======================== CARE CALCULATOR & BOOKING ======================== */
+      var bookingForm = document.getElementById('ls-kick-booking-form');
+      var reglueCheck = document.getElementById('ls-kick-reglue-check');
+      var reglueTiers = document.getElementById('ls-kick-reglue-tiers');
+      var voucherCheck = document.getElementById('ls-kick-voucher');
+      var qtyInput = document.getElementById('ls-kick-qty');
+      var pickupSelect = document.getElementById('ls-kick-pickup');
+      var summaryList = document.getElementById('ls-kick-summary-list');
+      var summaryQty = document.getElementById('ls-kick-summary-qty');
+      var totalPriceEl = document.getElementById('ls-kick-total-price');
+      var etaTextEl = document.getElementById('ls-kick-eta-text');
+      var bookingError = document.getElementById('ls-kick-booking-error');
+      var bookingResult = document.getElementById('ls-kick-booking-result');
+      var newResiEl = document.getElementById('ls-kick-new-resi');
+      var sendWaBtn = document.getElementById('ls-kick-send-wa');
+      var copyResiBtn = document.getElementById('ls-kick-copy-resi');
+      var jumpTrackBtn = document.getElementById('ls-kick-jump-track');
+
+      var regluePrice = 50000;
+      var reglueLabel = 'Reglue Sebagian (Ringan)';
+      var lastCreatedResi = '';
+
+      function updateEta() {
+        var eta = new Date(Date.now() + 24 * 60 * 60 * 1000);
+        if (etaTextEl) etaTextEl.textContent = 'Maksimal ' + formatDateID(eta);
+        return eta;
+      }
+
+      function getBookingCalc() {
+        var qty = Math.max(1, Math.min(10, parseInt(qtyInput.value, 10) || 1));
+        var checked = bookingForm.querySelectorAll('input[name="ls_service"]:checked');
+        var items = [];
+        var subtotalPerPair = 0;
+        var hasDeep = false;
+
+        for (var i = 0; i < checked.length; i++) {
+          var val = checked[i].value;
+          if (val === 'fast') {
+            items.push({ label: 'Fast Clean (Express)', price: 25000 });
+            subtotalPerPair += 25000;
+          } else if (val === 'deep') {
+            items.push({ label: 'Deep Clean Antibakteri', price: 40000 });
+            subtotalPerPair += 40000;
+            hasDeep = true;
+          } else if (val === 'reglue') {
+            items.push({ label: reglueLabel, price: regluePrice });
+            subtotalPerPair += regluePrice;
+          }
+        }
+
+        var gross = subtotalPerPair * qty;
+        var discount = (voucherCheck.checked && hasDeep) ? 40000 : 0;
+        var total = Math.max(0, gross - discount);
+
+        return { qty: qty, items: items, gross: gross, discount: discount, total: total, hasDeep: hasDeep };
+      }
+
+      function syncServiceCardStyles() {
+        var cards = bookingForm.querySelectorAll('[data-service-card]');
+        for (var i = 0; i < cards.length; i++) {
+          var cb = cards[i].querySelector('input[type="checkbox"]');
+          cards[i].classList.toggle('is-selected', !!(cb && cb.checked));
+        }
+        if (reglueTiers && reglueCheck) {
+          reglueTiers.hidden = !reglueCheck.checked;
+        }
+      }
+
+      function renderSummary() {
+        syncServiceCardStyles();
+        var calc = getBookingCalc();
+        if (summaryQty) summaryQty.textContent = calc.qty + ' Pasang';
+
+        var html = '';
+        if (calc.items.length === 0) {
+          html = '<div class="ls-kick-summary-row"><span>Belum ada layanan dipilih</span><strong>Rp 0</strong></div>';
+        } else {
+          html = calc.items.map(function (it) {
+            return '<div class="ls-kick-summary-row"><span>' + escapeHtml(it.label) + ' × ' + calc.qty + '</span><strong>' + formatRupiah(it.price * calc.qty) + '</strong></div>';
+          }).join('');
+        }
+
+        var pickupLabel = pickupSelect ? pickupSelect.value : '-';
+        html += '<div class="ls-kick-summary-row"><span>Titik: ' + escapeHtml(pickupLabel.split('(')[0].trim()) + '</span><strong>Gratis</strong></div>';
+
+        if (calc.discount > 0) {
+          html += '<div class="ls-kick-summary-row is-discount"><span>Voucher Gratis 1x Deep Clean</span><strong>- ' + formatRupiah(calc.discount) + '</strong></div>';
+        } else if (voucherCheck.checked && !calc.hasDeep) {
+          html += '<div class="ls-kick-summary-row" style="color:var(--ls-amber-400); font-size:12px;"><span>Centang Deep Clean untuk memakai voucher</span><strong>—</strong></div>';
+        }
+
+        if (summaryList) summaryList.innerHTML = html;
+        if (totalPriceEl) totalPriceEl.textContent = formatRupiah(calc.total);
+        updateEta();
+      }
+
+      if (bookingForm) {
+        bookingForm.addEventListener('change', renderSummary);
+        if (qtyInput) qtyInput.addEventListener('input', renderSummary);
+
+        if (reglueTiers) {
+          reglueTiers.addEventListener('click', function (e) {
+            var btn = e.target.closest('.ls-kick-tier-btn');
+            if (!btn) return;
+            var allTierBtns = reglueTiers.querySelectorAll('.ls-kick-tier-btn');
+            for (var i = 0; i < allTierBtns.length; i++) {
+              allTierBtns[i].classList.remove('is-active');
+            }
+            btn.classList.add('is-active');
+            regluePrice = Number(btn.getAttribute('data-tier-price')) || 50000;
+            reglueLabel = btn.getAttribute('data-tier-label') || 'Reglue Sol';
+            renderSummary();
+          });
+        }
+
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('ls-kick-name').value.trim();
+          var phone = document.getElementById('ls-kick-phone').value.trim();
+          var shoe = document.getElementById('ls-kick-shoe').value.trim();
+          var notes = document.getElementById('ls-kick-notes').value.trim();
+          var pickup = pickupSelect.value;
+          var calc = getBookingCalc();
+
+          function showErr(msg) {
+            bookingError.textContent = msg;
+            bookingError.classList.add('is-visible');
+            bookingResult.classList.remove('is-visible');
+          }
+
+          if (calc.items.length === 0) return showErr('Pilih minimal 1 layanan perawatan terlebih dahulu.');
+          if (!name) return showErr('Nama lengkap wajib diisi.');
+          if (!phone || phone.length < 8) return showErr('Masukkan nomor WhatsApp yang valid.');
+          if (!shoe) return showErr('Tuliskan merek / warna sepatu yang akan dirawat.');
+
+          bookingError.classList.remove('is-visible');
+
+          var now = new Date();
+          var eta = updateEta();
+          var code = generateReceiptCode();
+          lastCreatedResi = code;
+
+          var serviceNames = calc.items.map(function (it) { return it.label; });
+          var order = {
+            code: code,
+            customer: name,
+            phone: phone,
+            shoe: shoe,
+            services: serviceNames,
+            qty: calc.qty,
+            location: pickup,
+            total: calc.total,
+            voucherUsed: calc.discount > 0,
+            statusIndex: 0,
+            statusLabel: 'Pesanan Diterima',
+            createdAt: formatDateID(now),
+            eta: formatDateID(eta),
+            notes: notes || 'Tidak ada catatan tambahan.'
+          };
+
+          saveUserOrder(order);
+          renderSampleChips();
+
+          var waMsgLines = [
+            'Halo LS KickStore & Care, saya mau booking perawatan sepatu 24 jam:',
+            '',
+            '• Kode Resi: ' + code,
+            '• Nama: ' + name,
+            '• No. WA: ' + phone,
+            '• Sepatu: ' + shoe + ' (' + calc.qty + ' pasang)',
+            '• Layanan: ' + serviceNames.join(', '),
+            '• Titik Antar-Jemput: ' + pickup
+          ];
+          if (calc.discount > 0) {
+            waMsgLines.push('• Voucher: Gratis 1x Deep Clean (-Rp 40.000)');
+          }
+          waMsgLines.push('• Estimasi Biaya: ' + formatRupiah(calc.total));
+          waMsgLines.push('• Target Selesai: ' + order.eta);
+          if (notes) waMsgLines.push('• Catatan: ' + notes);
+          waMsgLines.push('', 'Mohon konfirmasi penjemputan/penerimaan sepatu. Terima kasih!');
+
+          var waUrl = buildWaLink(waMsgLines.join('\n'));
+          newResiEl.textContent = code;
+          sendWaBtn.setAttribute('href', waUrl);
+          bookingResult.classList.add('is-visible');
+          showToast('Resi ' + code + ' berhasil dibuat & disimpan!');
+        });
+
+        renderSummary();
+      }
+
+      if (copyResiBtn) {
+        copyResiBtn.addEventListener('click', function () {
+          if (lastCreatedResi) copyText(lastCreatedResi, 'Kode resi ' + lastCreatedResi + ' disalin!');
+        });
+      }
+
+      if (jumpTrackBtn) {
+        jumpTrackBtn.addEventListener('click', function () {
+          if (!lastCreatedResi) return;
+          var input = document.getElementById('ls-kick-track-input');
+          if (input) input.value = lastCreatedResi;
+          renderTracking(lastCreatedResi);
+          var section = document.getElementById('ls-kick-resi');
+          if (section) section.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      /* ======================== ORDER TRACKING ======================== */
+      var trackForm = document.getElementById('ls-kick-track-form');
+      var trackInput = document.getElementById('ls-kick-track-input');
+      var trackOutput = document.getElementById('ls-kick-track-output');
+      var sampleChipsWrap = document.getElementById('ls-kick-sample-chips');
+
+      function renderSampleChips() {
+        if (!sampleChipsWrap) return;
+        var all = getAllOrders();
+        var keys = Object.keys(all);
+        var userKeys = Object.keys(loadUserOrders()).slice(-3).reverse();
+        var ordered = ['LS-2026-001', 'LS-2026-002'];
+        userKeys.forEach(function (k) {
+          if (ordered.indexOf(k) === -1 && all[k]) ordered.push(k);
+        });
+
+        var chips = ordered.filter(function (k) { return keys.indexOf(k) !== -1; }).map(function (k) {
+          var isLocal = !DEFAULT_ORDERS[k];
+          return '<button type="button" class="ls-kick-chip" data-ls-kick-resi="' + escapeHtml(k) + '">' + escapeHtml(k) + (isLocal ? ' (Baru)' : '') + '</button>';
+        }).join('');
+
+        sampleChipsWrap.innerHTML = '<span>Cek cepat:</span>' + chips;
+      }
+
+      function renderTracking(rawCode) {
+        if (!trackOutput) return;
+        var code = String(rawCode || '').trim().toUpperCase();
+        if (!code) {
+          trackOutput.innerHTML = '<div class="ls-kick-track-empty">Masukkan kode resi terlebih dahulu (contoh: <strong>LS-2026-001</strong>).</div>';
+          return;
+        }
+
+        var all = getAllOrders();
+        var order = all[code];
+        if (!order) {
+          trackOutput.innerHTML = '' +
+            '<div class="ls-kick-track-empty">' +
+              '<strong style="color:var(--ls-red-400); display:block; margin-bottom:6px;">Resi "' + escapeHtml(code) + '" tidak ditemukan.</strong>' +
+              'Pastikan penulisan sudah benar atau hubungi admin via WhatsApp untuk pengecekan manual.' +
+              '<div style="margin-top:12px;">' +
+                '<a href="' + buildWaLink('Halo LS KickStore & Care, saya ingin cek status resi: ' + code) + '" target="_blank" rel="noopener noreferrer" class="ls-kick-btn ls-kick-btn-wa ls-kick-btn-sm">Tanya Admin via WhatsApp</a>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        var idx = typeof order.statusIndex === 'number' ? order.statusIndex : 0;
+        var badgeClass = idx >= 4 ? 'ls-kick-badge-live' : 'ls-kick-badge-blue';
+
+        var stepsHtml = TRACK_STEPS.map(function (step, i) {
+          var cls = i < idx ? 'is-done' : (i === idx ? 'is-current' : '');
+          var marker = i < idx ? '&#10003;' : String(i + 1);
+          return '' +
+            '<div class="ls-kick-step ' + cls + '">' +
+              '<span class="ls-kick-step-dot">' + marker + '</span>' +
+              '<div>' +
+                '<h4>' + escapeHtml(step.title) + '</h4>' +
+                '<p>' + escapeHtml(step.desc) + '</p>' +
+              '</div>' +
+            '</div>';
+        }).join('');
+
+        trackOutput.innerHTML = '' +
+          '<div class="ls-kick-track-header">' +
+            '<div>' +
+              '<span style="font-size:11px; color:var(--ls-text-muted); text-transform:uppercase; font-weight:700; letter-spacing:0.06em;">Kode Resi</span>' +
+              '<div style="font-family:var(--ls-font-display); font-size:26px; font-weight:800; color:#fff; line-height:1.05;">' + escapeHtml(order.code) + '</div>' +
+            '</div>' +
+            '<span class="ls-kick-badge ' + badgeClass + '">' + escapeHtml(order.statusLabel) + '</span>' +
+          '</div>' +
+          '<div class="ls-kick-track-meta">' +
+            '<div class="ls-kick-meta-item"><small>Pelanggan</small><strong>' + escapeHtml(order.customer) + '</strong></div>' +
+            '<div class="ls-kick-meta-item"><small>Sepatu (' + escapeHtml(order.qty || 1) + ' psg)</small><strong>' + escapeHtml(order.shoe) + '</strong></div>' +
+            '<div class="ls-kick-meta-item"><small>Layanan</small><strong>' + escapeHtml((order.services || []).join(', ')) + '</strong></div>' +
+            '<div class="ls-kick-meta-item"><small>Target Selesai (24 Jam)</small><strong style="color:var(--ls-orange-400);">' + escapeHtml(order.eta) + '</strong></div>' +
+          '</div>' +
+          '<div class="ls-kick-timeline">' + stepsHtml + '</div>' +
+          '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-size:13px; color:var(--ls-text-soft);">' +
+            '<span>Titik: <strong>' + escapeHtml(order.location) + '</strong> &bull; Total: <strong style="color:var(--ls-orange-400);">' + formatRupiah(order.total) + '</strong></span>' +
+            '<a href="' + buildWaLink('Halo LS KickStore & Care, saya ingin menanyakan update terbaru untuk resi ' + order.code + ' (' + order.shoe + ').') + '" target="_blank" rel="noopener noreferrer" class="ls-kick-btn ls-kick-btn-wa ls-kick-btn-sm">Update via WhatsApp</a>' +
+          '</div>';
+      }
+
+      if (trackForm) {
+        trackForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          renderTracking(trackInput.value);
+        });
+      }
+
+      if (sampleChipsWrap) {
+        sampleChipsWrap.addEventListener('click', function (e) {
+          var chip = e.target.closest('[data-ls-kick-resi]');
+          if (!chip) return;
+          var code = chip.getAttribute('data-ls-kick-resi');
+          if (trackInput) trackInput.value = code;
+          renderTracking(code);
+        });
+      }
+
+      renderSampleChips();
+      renderTracking('LS-2026-001');
+
+      /* ======================== FAQ ACCORDION ======================== */
+      var faqList = document.getElementById('ls-kick-faq-list');
+      if (faqList) {
+        faqList.addEventListener('click', function (e) {
+          var trigger = e.target.closest('.ls-kick-faq-trigger');
+          if (!trigger) return;
+          var item = trigger.closest('.ls-kick-faq-item');
+          var isOpen = item.classList.contains('is-open');
+
+          var items = faqList.querySelectorAll('.ls-kick-faq-item');
+          for (var i = 0; i < items.length; i++) {
+            items[i].classList.remove('is-open');
+            var btn = items[i].querySelector('.ls-kick-faq-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+
+          if (!isOpen) {
+            item.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+
+      /* ======================== COPY ADDRESS ======================== */
+      var copyAddressBtn = document.getElementById('ls-kick-copy-address');
+      if (copyAddressBtn) {
+        copyAddressBtn.addEventListener('click', function () {
+          var addrEl = document.getElementById('ls-kick-address-text');
+          if (addrEl) copyText(addrEl.textContent.trim(), 'Alamat lengkap disalin ke clipboard!');
+        });
+      }
+    })();
+  </script>
+</div>
